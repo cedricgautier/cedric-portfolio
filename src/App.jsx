@@ -249,7 +249,7 @@ const MILESTONES = [
       }
     ],
     tags: ["Terraform", "AWS", "TypeScript", "Python", "Google Workspace", "MDM/EDR"],
-    education: [{ school: "Sup de Vinci", degree: "MSc · final year, graduating", years: "2024 — 2026" }],
+    education: [{ school: "Sup de Vinci", degree: "MSc · Software Engineering - DevSecOps & Cloud", years: "2024 — 2026" }],
     // Real, from stats.fm — `soundtrack` = last ~6 months, `constants` = all-time.
     soundtrack: ["Fred again..", "Chance Peña", "Harry Styles", "nimino", "ODESZA"],
     constants: ["Montell Fish", "Fred again..", "Burna Boy", "The 1975", "Brent Faiyaz"]
