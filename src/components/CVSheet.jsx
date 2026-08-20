@@ -4,9 +4,12 @@
 // out of sync with the site. Trigger it with the "download CV" button (print).
 
 // Highlights come in two shapes across milestones — a flat `highlights` list or
-// grouped `highlightGroups`. Flatten both to a single bullet list for the CV.
+// grouped `highlightGroups`. Flatten groups to a single bullet list for the CV,
+// keeping the group order but reversing each group's items so every section
+// reads latest-first in print — the page keeps its own ordering untouched.
+// Flat `highlights` lists print as-is.
 const flattenBullets = (milestone) => {
-  const fromGroups = (milestone.highlightGroups ?? []).flatMap((group) => group.items)
+  const fromGroups = (milestone.highlightGroups ?? []).flatMap((group) => group.items.slice().reverse())
   return milestone.highlights ?? fromGroups
 }
 
