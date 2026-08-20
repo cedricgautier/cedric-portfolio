@@ -208,22 +208,24 @@ const MILESTONES = [
       {
         group: "AI security",
         items: [
-          "Red-teamed our AI and MCP integrations — adversarial testing with Microsoft PyRIT, NVIDIA garak and promptfoo, including indirect prompt-injection, to make sure the guardrails hold under pressure",
+          "Red-teamed our AI integrations — adversarial testing with PyRIT, garak, and promptfoo to validate guardrails",
           "Audited and remediated vulnerabilities across our internally vibe-coded applications"
         ]
       },
       {
         group: "Security automation & tooling",
         items: [
-          "Built the access-control checks that verify access across the most critical company-wide tools, and owned the access-review process end-to-end",
-          "Automated the employee lifecycle — an HRIS-driven sync to a single source-of-truth employee database, tracking joiner/mover/leaver transitions and field changes, and driving custom provisioning"
+          "Built access controls and led company-wide access reviews",
+          "Automated employee lifecycle and provisioning"
+     
         ]
       },
       {
         group: "Compliance ops & documentation",
         items: [
-          "Wrote and maintained the critical runbooks — onboarding, offboarding, access reviews, non-compliant devices, evidence collection — so recurring operations stay documented, reproducible and verifiable",
-          "Ran continuous ISO 27001 compliance through Vanta — with audits, controls remediated, monitored, and evidence kept audit-ready"
+          "Kept runbooks up-to-date — onboarding, access reviews, evidence — so ops stay documented and repeatable",
+          "Drove continuous ISO 27001 compliance in Vanta with ongoing audits and audit-ready evidence"
+     
         ]
       },
       {
@@ -232,7 +234,8 @@ const MILESTONES = [
           "Set up a vendor partnership for IT-equipment purchasing",
           "Standardized the laptop fleet — a baseline configuration shipped and enforced through MDM",
           "Ran endpoint detection & response (EDR) across the macOS-first fleet",
-          "Automated device inventory — syncing the device-enrollment source into our asset database with warranty and assignment data"
+          "Automated device inventory — syncing enrollment to our asset database"
+     
         ]
       },
       {
