@@ -11,7 +11,7 @@ const Playlists = ({ items = [], reveal }) => {
 
   return (
     <motion.div className="playlists" {...reveal}>
-      <p className="np">Press play — a few of the chapters</p>
+      <p className="np">Press play: a few of the chapters</p>
       <div className="playlist-grid">
         {playable.map((p) => (
           <iframe

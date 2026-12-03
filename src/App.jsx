@@ -25,81 +25,66 @@ const reveal = {
 const CREDITS = [
   [
     "A1",
-    "Identity & Access",
-    "Designing and automating who can reach what — SSO and SCIM lifecycles, SAML/OIDC/OAuth2, least-privilege and access reviews — so access stays correct without anyone thinking about it."
+    "Engineering & Automation",
+    "A developer first. I write code to remove manual security work, and build small internal tools that people actually use."
   ],
   [
     "A2",
-    "Engineering & Automation",
-    "A developer first. I turn manual security toil into code and build internal tools people actually want to use — small, sharp, made to last, and made so the safe path is the default path."
+    "Platform Security",
+    "The platform itself: CI/CD pipeline security, branch protection, and cloud infrastructure (AWS, Azure) written as code, so issues get caught before anything ships."
   ],
   [
     "A3",
-    "Platform, Pipeline & Cloud",
-    "DevSecOps in practice — security built into delivery, not bolted on. I harden CI/CD pipelines and the supply chain behind them, shape release gates that let safe code ship fast, and design and run deployments across AWS and Azure with infrastructure as code and GitOps."
+    "Identity & Access",
+    "Who can access what: SSO, onboarding/offboarding, and regular access reviews, automated as much as possible so it stays correct on its own."
   ],
+  ["A4", "Detection & Response", "Monitoring and alerts so we see problems early, plus runbooks so incidents get handled calmly and the same way every time."],
   [
-    "A4",
-    "AI Security",
-    "Guardrails for how a company builds and uses AI — governance for LLMs, AI agents and MCP integrations, plus the awareness work to bring everyone else along with it."
+    "A5",
+    "Internal Security",
+    "The everyday basics: devices, workspace, and people, kept solid."
   ],
-  ["A5", "Detection & Response", "Making threats visible and incidents fast — clean signal, honest logs, and runbooks that hold up when it counts."],
   [
     "A6",
-    "Internal Security",
-    "Hardening the everyday — workspace, devices, the human layer — so the foundation a company stands on is quietly solid."
+    "AI Security",
+    "Testing our AI tools and integrations for weaknesses, and writing simple rules for using them safely."
   ]
 ]
 
 const PRINCIPLES = [
   [
-    "01 · Plan mode first",
-    "Spec before code",
-    "Every build opens in plan mode with an LLM — I turn the problem into a clear, written spec before a single line gets written."
+    "01 · Plan first",
+    "Write it down before you build it",
+    "Every build starts with a written plan: what we're solving and what done looks like. I use AI to help me think it through, then I write code from that."
   ],
   [
-    "02 · Problem-oriented",
-    "Start from why",
-    "Context and value lead. I build from the problem and what an automation actually adds — not from the tool or the trend."
+    "02 · Start from the problem",
+    "Not from the tool",
+    "I build from the problem and what it actually needs, not from whatever tool or trend is new."
   ],
   [
-    "03 · Principles hold",
-    "Standards, by design",
-    "Clear coding standards, security by design, and a clean separation of concerns. Pragmatic, never sloppy."
+    "03 · Keep it clean",
+    "Security built in, no shortcuts",
+    "Clear code with security built in from the start. Pragmatic, never sloppy."
   ],
-  ["04 · Always learning", "Sharpen the craft", "Always on the hunt for a better way to work — practicing and modernizing as I go."]
+  ["04 · Keep learning", "Get a bit better every week", "I keep looking for better ways to work, with AI and without, and practice them as I go."]
 ]
 
-// The toolbox — kept deliberately separate from the expertise above. The tools
+// The toolbox, kept deliberately separate from the expertise above. The tools
 // serve the problem, they aren't the point: multilingual by habit, mainly Go.
-// `primary` marks the language I reach for first.
-const STACK = [
-  ["Go", true],
-  ["TypeScript", false],
-  ["Python", false],
-  ["Bash", false],
-  ["Terraform", false],
-  ["AWS", true],
-  ["Azure", false],
-  ["Docker", false],
-  ["Kubernetes", false],
-  ["Helm", false],
-  ["ArgoCD", false],
-  ["kubectl", false],
-  ["Grafana", false]
-]
+const STACK = ["Go", "TypeScript", "Python", "Bash", "Terraform", "AWS", "Azure", "Docker", "Kubernetes", "Helm", "ArgoCD", "kubectl", "Grafana"]
 
-// The road so far — told as life steps, not a feature list. Each point is a
+// The road so far, told as life steps, not a feature list. Each point is a
 // chapter (a job, a move); the things built fold in as that chapter's
-// highlights. Tomorro copy is deliberately generalized — no internal
+// highlights. Tomorro copy is deliberately generalized, no internal
 // architecture, dates, or vendor specifics beyond what Cédric's public
 // LinkedIn already names; Qonto copy is from the public CV. Tomorro
-// highlight groups read reverse-chronologically (latest cloud/infra
-// work first → founding missions last) on the page AND in the printed
-// CV; Qonto groups are ordered by DevSecOps relevance — keep those
-// orderings when adding entries. The printed CV keeps the group order but
-// reverses each group's items (see CVSheet) so every section reads
-// latest-first in print — the page ordering below stays untouched.
+// highlight groups read reverse-chronologically (Security first, Foundations
+// last) on the page AND in the printed CV; Qonto groups are ordered by
+// DevSecOps relevance, keep those orderings when adding entries. The printed
+// CV keeps the group order but reverses each group's items (see CVSheet) so
+// every section reads latest-first in print, the page ordering below stays
+// untouched.
 const MILESTONES = [
   {
     id: "qonto-it",
@@ -107,25 +92,25 @@ const MILESTONES = [
     year: "2020",
     org: "Qonto",
     role: "IT Technician",
-    period: "2020 — 2022",
+    period: "2020-2022",
     note: "Joined at 18",
     title: "Where it started",
     blurb:
-      "Walked into an early-stage Qonto at eighteen and helped build the workplace itself — identity, devices, the day-one experience. The job that turned me into a builder.",
+      "Joined Qonto at 18 as an IT technician. I set up accounts and laptops for new hires and automated the onboarding so it barely needed me. That's where I learned to build things.",
     highlights: [
-      "Automated on/offboarding into a scalable, hands-off flow — systems ready for 20–40 new hires every two weeks",
-      "Ran joiner/mover/leaver and day-one readiness; scripted workflows and runbooks cut provisioning lead time and errors",
-      "Administered SSO and group-based access across core apps — tightening least-privilege with periodic reviews",
-      "Rolled out MDM baseline configurations, raising endpoint compliance and reducing drift",
-      "Built self-service docs (how-tos, FAQs) that cut ticket volume and MTTR on recurring issues",
-      "Wrote incident-response playbooks for workspace tools — triage, comms, RCA — for faster, more consistent recovery",
-      "Became the go-to for IT Ops: led onboarding sessions, built training, and mentored new joiners to autonomy"
+      "Automated onboarding and offboarding, keeping up with 20–40 new hires every two weeks",
+      "Handled joiner/mover/leaver requests and wrote the runbooks that kept them consistent",
+      "Managed SSO and app access, with regular reviews to remove access people no longer need",
+      "Set up a standard, secure laptop configuration (MDM) for every device",
+      "Wrote how-to guides so people could fix common problems themselves",
+      "Wrote incident playbooks so problems got handled the same way every time",
+      "Trained and mentored new joiners on IT ops"
     ],
     education: [
-      { school: "Lycée Richelieu", degree: "Bac STI2D · SIN", years: "2018 — 2020" },
-      { school: "H3 Hitema", degree: "BTS SIO · Software Solutions & Apps", years: "2020 — 2022" }
+      { school: "Lycée Richelieu", degree: "Bac STI2D · SIN", years: "2018-2020" },
+      { school: "H3 Hitema", degree: "BTS SIO · Software Solutions & Apps", years: "2020-2022" }
     ],
-    // NOTE: best-guess from known taste — replace with Cédric's real 2020–2022 picks.
+    // NOTE: best-guess from known taste, replace with Cédric's real 2020–2022 picks.
     soundtrack: ["ABBA, always", "Electro & house", "Festival pop", "Late-night radio"]
   },
   {
@@ -134,56 +119,61 @@ const MILESTONES = [
     year: "2022",
     org: "Qonto",
     role: "Security Engineer",
-    period: "2022 — 2026",
+    period: "2022-2026",
     note: "The pivot",
     title: "Stepped into security",
     blurb:
-      "Moved from IT into security engineering — and found the craft I wanted to go deep on. Four years as an autonomous contributor strengthening the posture across cloud, access, the SDLC, observability and endpoints — with weekly security support to the product and infra teams.",
+      "Moved from IT into security. Four years working across cloud, access, CI/CD, monitoring and devices, and helping the product and infra teams with security questions every week.",
     highlightGroups: [
       {
         group: "Platform security",
         items: [
-          "Secured CI/CD across hundreds of repositories with policy checks, branch protection and safer release gates",
-          "Hardened the GitHub Actions supply chain — pinning and allow-listing actions to block unvetted, unspecified versions",
-          "Hardened cloud (AWS) posture with Terraform — building guardrails and least-privilege into the infrastructure-as-code",
-          "Drove company-wide commit signing — migrating every developer to signed commits as a verified default",
-          "Added a config-validation test suite to the SDLC for safer log-pipeline deployments",
-          "Built an internal tool that inventories the company's SSL/TLS certificates and alerts ahead of expiry — a polished dashboard giving full visibility so a certificate never lapses unnoticed",
-          "Hardened observability hygiene — detecting and remediating sensitive fields in logs",
-          "Migrated internal security-app alerting to a centralized error-tracking platform for faster, more consistent response",
-          "Helped migrate Kubernetes apps onto Helm charts"
+          "Added security checks to CI/CD across hundreds of repos: branch protection and gates that stop unsafe changes",
+          "Locked down GitHub Actions so only approved, pinned versions can run",
+          "Wrote AWS infrastructure in Terraform, giving each part only the access it needs",
+          "Got every developer signing their commits",
+          "Added tests that validate logging configs before deploy",
+          "Built a tool that tracks all our TLS certificates and warns before any expire",
+          "Found and removed sensitive data (passwords, tokens) from logs",
+          "Moved security alerts into one error-tracking tool so nothing gets missed",
+          "Helped move Kubernetes apps to Helm charts"
         ]
       },
       {
         group: "IAM",
         items: [
-          "Built an in-house IAM platform governing 1,000+ external users (auditors, external support/ops providers) — an internal front end backed by a custom IdP-linked job applying RBAC to provision the right access across every app",
-          "Automated the user lifecycle (on/offboarding) — cutting provisioning lead time and configuration drift",
-          "Wired SAML/SCIM into internal tools to centralize access through SSO"
+          "Built an internal tool giving external users (auditors, contractors) the right access to our apps, 1,000+ accounts managed",
+          "Automated onboarding/offboarding so access is granted and removed without manual steps",
+          "Connected internal tools to SSO via SAML/SCIM"
         ]
       },
       {
         group: "Endpoint security",
         items: [
-          "Migrated traditional VPNs to a ZTNA architecture",
-          "Ran endpoint detection & response (EDR) across the fleet — alerting, triage and remediation",
-          "Raised endpoint compliance across a 1,500+ device fleet with refreshed baselines aligned to corporate standards and CIS Benchmarks"
+          "Replaced the VPN with zero-trust network access (ZTNA)",
+          "Ran EDR on all devices and handled the alerts",
+          "Brought 1,500+ devices up to the company security standard"
         ]
       },
       {
         group: "Security compliance",
         items: [
-          "Audited sensitive-content exposure across SaaS, internal AI and collaboration tools and tightened controls",
-          "Automated access-management security controls to improve detection and speed up investigations"
+          "Checked our SaaS and AI tools for exposed sensitive data and locked down what I found",
+          "Automated access-control checks so issues surface faster"
         ]
       }
     ],
     tags: ["Go", "Terraform", "Python", "AWS", "Kubernetes"],
     education: [
-      { school: "Sup de Vinci", degree: "BSc · Computer Software Engineering", years: "2022 — 2024" },
-      { school: "Sup de Vinci", degree: "MSc · Software Engineering, DevOps & Cloud", years: "2024 — 2026" }
+      { school: "Sup de Vinci", degree: "BSc · Computer Software Engineering", years: "2022-2024" },
+      {
+        school: "Sup de Vinci",
+        degree: "MSc · Software Engineering, DevOps & Cloud",
+        years: "2024-2026",
+        link: "https://www.francecompetences.fr/recherche/rncp/40165/"
+      }
     ],
-    // NOTE: best-guess from known taste — replace with Cédric's real 2022–2026 picks.
+    // NOTE: best-guess from known taste, replace with Cédric's real 2022–2026 picks.
     soundtrack: ["Techno, deeper", "ABBA", "Folk turns", "The “when we…” sets"]
   },
   {
@@ -192,65 +182,50 @@ const MILESTONES = [
     year: "2026",
     org: "Tomorro",
     role: "IT & Security",
-    period: "Feb 2026 — now",
-    note: "Founding · now",
+    period: "Feb 2026 - Nov 2026",
+    note: "Founding",
     title: "Building from zero",
     blurb:
-      "Joined Tomorro to found the IT & Security function — the team, the systems, the standards. The biggest step yet: this time the whole thing is mine to build.",
+      "Joined Tomorro to set up IT and security from scratch: the systems, the processes, the habits. My first time building a whole function on my own.",
     highlightGroups: [
       {
-        group: "Cloud & infrastructure as code",
+        group: "Security",
         items: [
-          "Built an OIDC-federated, keyless CI pipeline with zero standing cloud secrets and per-function least-privilege",
-          "Built security automation as AWS serverless jobs, all provisioned in Terraform"
-        ]
-      },
-      {
-        group: "AI security",
-        items: [
-          "Red-teamed our AI integrations — adversarial testing with PyRIT, garak, and promptfoo to validate guardrails",
-          "Audited and remediated vulnerabilities across our internally vibe-coded applications"
-        ]
-      },
-      {
-        group: "Security automation & tooling",
-        items: [
-          "Built access controls and led company-wide access reviews",
-          "Automated employee lifecycle and provisioning"
-     
-        ]
-      },
-      {
-        group: "Compliance ops & documentation",
-        items: [
-          "Kept runbooks up-to-date — onboarding, access reviews, evidence — so ops stay documented and repeatable",
-          "Drove continuous ISO 27001 compliance in Vanta with ongoing audits and audit-ready evidence"
-     
-        ]
-      },
-      {
-        group: "Workplace & fleet",
-        items: [
-          "Set up a vendor partnership for IT-equipment purchasing",
-          "Standardized the laptop fleet — a baseline configuration shipped and enforced through MDM",
-          "Ran endpoint detection & response (EDR) across the macOS-first fleet",
-          "Automated device inventory — syncing enrollment to our asset database"
-     
+          "Set up CI that logs into AWS without stored passwords (OIDC), with minimal permissions per job",
+          "Automated security tasks as serverless AWS functions, all defined in Terraform",
+          "Tested our AI features for weaknesses (prompt injection, jailbreaks) with PyRIT, garak and promptfoo",
+          "Found and fixed security issues in our internal apps",
+          "Set up access controls and ran company-wide access reviews",
+          "Automated employee onboarding/offboarding and provisioning",
+          "Kept runbooks up to date so tasks stay documented and repeatable",
+          "Kept ISO 27001 audits passing (tracked in Vanta) with the evidence to show for it",
+          "Part of the team that re-earned Tomorro's ISO 27001 certification"
         ]
       },
       {
         group: "Foundations",
         items: [
-          "Launched the IT/Security function from zero — an internal workspace, runbooks and a how-to knowledge base",
-          "Centralized corporate identity through SSO & SCIM across internal applications",
-          "Stood up a ticketing culture for IT support, with standard intake and tracking",
-          "Reworked delivery into a Scrumban cadence"
+          "Set up a supplier for buying IT equipment",
+          "Standardized laptops with one secure baseline, enforced via MDM",
+          "Ran EDR on all company Macs and handled the alerts",
+          "Automated the device inventory so every laptop is tracked",
+          "Started the IT/security team from zero: workspace, runbooks, and a help knowledge base",
+          "Put all internal apps behind SSO, with SCIM provisioning",
+          "Set up a ticketing system for IT requests",
+          "Set a simple weekly rhythm for the team's work"
         ]
       }
     ],
     tags: ["Terraform", "AWS", "TypeScript", "Python", "Google Workspace", "MDM/EDR"],
-    education: [{ school: "Sup de Vinci", degree: "MSc · Software Engineering - DevSecOps & Cloud", years: "2024 — 2026" }],
-    // Real, from stats.fm — `soundtrack` = last ~6 months, `constants` = all-time.
+    education: [
+      {
+        school: "Sup de Vinci",
+        degree: "MSc · Software Engineering, DevOps & Cloud",
+        years: "2024-2026",
+        link: "https://www.francecompetences.fr/recherche/rncp/40165/"
+      }
+    ],
+    // Real, from stats.fm, `soundtrack` = last ~6 months, `constants` = all-time.
     soundtrack: ["Fred again..", "Chance Peña", "Harry Styles", "nimino", "ODESZA"],
     constants: ["Montell Fish", "Fred again..", "Burna Boy", "The 1975", "Brent Faiyaz"]
   }
@@ -301,17 +276,17 @@ const REST = [
 ]
 
 const TICKER = [
-  "Make the secure path the default",
-  "Build things that last",
   "Plan first",
-  "Problem-oriented",
-  "Security by design",
+  "Start from the problem",
+  "Keep it clean",
+  "Keep learning",
+  "Build things that last",
   "Stay grounded",
   "Curate the sound",
-  "Keep learning"
+  "Build + defend"
 ]
 
-// Spotify (no backend — live listening data comes from stats.fm).
+// Spotify (no backend, live listening data comes from stats.fm).
 // SPOTIFY_PROFILE: the full profile URL (open.spotify.com/user/<id>).
 // PLAYLISTS[].id: the part after /playlist/ in a playlist's share URL.
 // Empty values render nothing (no broken players / dead links).
@@ -344,7 +319,7 @@ export default function App() {
     document.body.classList.toggle("locked", showIntro)
   }, [showIntro])
 
-  // The intro plays itself — a short title sequence, then it dissolves into the
+  // The intro plays itself, a short title sequence, then it dissolves into the
   // page. No button, no music (browser autoplay policy blocks sound without a
   // gesture anyway; music starts only when the visitor hits play).
   useEffect(() => {
@@ -405,7 +380,7 @@ export default function App() {
         <Obj icon="butterfly" style={{ top: "20%", right: "8%" }} rot={-6} delay={0.4} />
         <div className="wrap">
           <div className="hero-meta">
-            <span>Cat. № CG—07</span>
+            <span>Cat. № CG-07</span>
             <span>Paris · {clock}</span>
             <span className="rpm-secret" onClick={() => window.dispatchEvent(new Event(DISCO_EVENT))} title="▲▲▼▼◄►◄► b a">
               33⅓ rpm
@@ -417,14 +392,14 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 70, damping: 14, delay: 0.15 }}
             >
-              <p className="eyebrow">Security Engineer · DevSecOps · AI-first Builder · Curator</p>
+              <p className="eyebrow">Platform Security Engineer · Builder · Curator</p>
               <h1 className="name">
                 Cédric
                 <br />
                 <em>Gautier</em>
               </h1>
               <p className="tagline">
-                I build and create things meant to <b>last</b> — secure systems by day, and the soundtrack to go with them.
+                I try to build things that <b>last</b>, secure systems by day, and the soundtrack to go with them.
               </p>
               <div className="scrollcue">
                 <span className="ln" /> Now playing
@@ -455,7 +430,7 @@ export default function App() {
             <motion.figure className="thesis-photo" {...reveal} transition={{ duration: 0.8, delay: 0.15 }}>
               <img
                 src={`${import.meta.env.BASE_URL}me-and-the-mountain.jpeg`}
-                alt="Cédric outdoors with green mountains rising behind — a mountain on the horizon."
+                alt="Cédric outdoors with green mountains rising behind, a mountain on the horizon."
                 loading="lazy"
                 onError={(event) => {
                   event.currentTarget.parentElement.style.display = "none"
@@ -464,11 +439,11 @@ export default function App() {
             </motion.figure>
             <div className="thesis-copy">
               <motion.p {...reveal} transition={{ duration: 0.8 }}>
-                I’m a builder at heart — happiest with a project in progress, music in my ears, and a mountain on the horizon. I love making things
-                and improving them so they last — durable, intentional, and worth keeping.
+                I like having a project in progress, music in my ears, and a mountain on the horizon. I make things and try to make them well, so
+                they last.
               </motion.p>
               <motion.p className="sig" {...reveal} transition={{ duration: 0.8, delay: 0.1 }}>
-                — Paris · French &amp; Filipino · always mid-project
+               Paris · French &amp; Filipino · one project at a time, finished before the next
               </motion.p>
             </div>
           </div>
@@ -479,15 +454,15 @@ export default function App() {
       <section className="pad">
         <div className="wrap">
           <motion.div className="sidetag" {...reveal} transition={{ duration: 0.7 }}>
-            <span className="k">Side A — The Craft</span>
+            <span className="k">Side A: The Craft</span>
             <span className="bar" />
           </motion.div>
           <motion.p className="lead" {...reveal} transition={{ duration: 0.7 }}>
-            I don’t break security — I <em>build</em> it.
+            I <em>take systems apart</em>, then rebuild from scratch what’s needed.
           </motion.p>
           <motion.p className="craft-note" {...reveal} transition={{ duration: 0.7 }}>
-            <span className="y">Yellow team</span>, by the security color wheel — the builder’s side of the craft. The green isn’t just for the
-            mountains: <b>yellow + blue</b> (build + defend) is the wheel’s green — <b>DevSecOps</b>. The secure path, made the default path.
+            <span className="y">Yellow team</span>: I take systems apart and rebuild from scratch what's needed, finishing one project before
+            starting the next.
           </motion.p>
 
           <div className="credits">
@@ -509,8 +484,7 @@ export default function App() {
               <span className="sleeve-sub">what I build with</span>
             </div>
             <p className="sleeve-quote">
-              Go was my daily driver at Qonto — but I&rsquo;ve <em>never been tied to one stack</em>. I move across languages by design, and with AI
-              in the loop I ramp into whatever a problem calls for.
+              Go was my main tool at Qonto, but I&rsquo;m happy to use whatever fits the job. With AI I can pick up new tools quickly.
             </p>
             <ToolboxPills items={STACK} />
           </motion.aside>
@@ -522,12 +496,12 @@ export default function App() {
                   Ways of working
                 </motion.p>
                 <motion.p className="lead" {...reveal} transition={{ duration: 0.7 }}>
-                  AI-first — but <em>plan-first</em>.
+                  I work with AI, but <em>plans come first</em>.
                 </motion.p>
               </div>
               <motion.p className="intro-p" {...reveal} transition={{ duration: 0.7 }}>
-                I’ve rebuilt how I work around AI, and I keep modernizing it — but the engineering discipline underneath hasn’t moved.{" "}
-                <b>Every build still starts with a plan.</b>
+                I use AI tools in my daily work and keep learning how to use them well, but the basics haven’t changed.{" "}
+                <b>Every build still starts with a written plan.</b>
               </motion.p>
             </div>
             <div className="principles">
@@ -544,7 +518,7 @@ export default function App() {
           <Timeline milestones={MILESTONES} initialId="tomorro" live={topArtists} />
 
           <motion.div className="ethos" {...reveal} transition={{ duration: 0.8 }}>
-            <p>“If it’s worth building, it’s worth building to outlast me.”</p>
+            <p>“I’d rather build one thing properly than ten things quickly.”</p>
           </motion.div>
         </div>
       </section>
@@ -561,7 +535,7 @@ export default function App() {
         <Obj icon="pineapple" style={{ bottom: "20%", left: "4%" }} rot={6} delay={1.6} />
         <div className="wrap">
           <motion.div className="sidetag" {...reveal} transition={{ duration: 0.7 }}>
-            <span className="k">Side B — The Human</span>
+            <span className="k">Side B: The Human</span>
             <span className="bar" />
           </motion.div>
           <motion.p className="lead" {...reveal} transition={{ duration: 0.7 }}>
@@ -598,8 +572,8 @@ export default function App() {
             </motion.div>
 
             <motion.div className="tracklist" {...reveal} transition={{ duration: 0.7 }}>
-              <p className="th">Curated — the “when we…” series</p>
-              <p className="sub">A long-running set of playlists I write like chapters. A life, scored.</p>
+              <p className="th">Curated: the “when we…” series</p>
+              <p className="sub">Playlists I keep adding to, one chapter at a time.</p>
               {TRACKS.map((t, i) => (
                 <div className="track" key={i}>
                   <span className="tn">{String(i + 1).padStart(2, "0")}</span>
@@ -612,7 +586,7 @@ export default function App() {
           <Playlists items={PLAYLISTS} reveal={{ ...reveal, transition: { duration: 0.7 } }} />
 
           <motion.div className="nowspin" {...reveal} transition={{ duration: 0.7 }}>
-            <p className="np">Now spinning — lately</p>
+            <p className="np">Now spinning lately</p>
             <NowPlaying />
             {SPOTIFY_PROFILE && (
               <a className="spotify-follow" href={SPOTIFY_PROFILE} target="_blank" rel="noopener noreferrer">
@@ -624,8 +598,8 @@ export default function App() {
           <Passions groups={REST} />
 
           <motion.p className="roots" {...reveal} transition={{ duration: 0.8 }}>
-            French and Filipino — equally at home over a Paris <b>apéro</b>, a plate of <b>adobo</b>, or behind the bar mixing a <b>cocktail</b> of my
-            own. A few years deep into mixology, and a bit of everywhere — building somewhere.
+            What I love most: <b>dinners with friends</b>. I bring my culture to the table, paired with a nice bottle of wine I selected
+            myself, from whites to reds, and I finish with a cocktail I mixed myself. Just good chats and time with the people around me.
           </motion.p>
         </div>
       </section>

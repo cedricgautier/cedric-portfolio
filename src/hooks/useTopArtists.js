@@ -4,7 +4,7 @@ import { fetchTopArtists } from "../lib/statsfm.js"
 const EMPTY = { now: [], allTime: [] }
 
 // Cédric's top artists from stats.fm (browser-direct, no backend): `now` (last
-// ~months) and `allTime` (lifetime — the constants). Returns empty arrays until
+// ~months) and `allTime` (lifetime, the constants). Returns empty arrays until
 // the API answers, so the timeline keeps its static fallback and a network
 // hiccup never breaks the page.
 export const useTopArtists = () => {

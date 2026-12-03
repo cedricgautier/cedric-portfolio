@@ -1,6 +1,6 @@
 import { motion } from "framer-motion"
 
-// Shared line-art butterfly — used both as a draggable object and as a large
+// Shared line-art butterfly, used both as a draggable object and as a large
 // faint watermark (echoing Cédric's "when we…" playlist cover).
 const BUTTERFLY_PATHS = (
   <>
