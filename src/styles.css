@@ -1,4 +1,4 @@
-/* Tailwind v4 — utilities + theme only, NO Preflight. The site's bespoke design
+/* Tailwind v4, utilities + theme only, NO Preflight. The site's bespoke design
    system (tokens, animations, gradients, motifs) lives below and stays the
    source of truth; Tailwind utilities coexist for layout/spacing/typography.
    Unlayered rules below intentionally win over Tailwind's layered utilities. */
@@ -160,7 +160,7 @@ h3 {
   color: var(--ink);
   transform: translateY(-2px);
 }
-/* secondary pill — sits beside Let's chat */
+/* secondary pill, sits beside Let's chat */
 .chip-cv {
   font-family: "Space Mono", monospace;
   font-size: 12px;
@@ -297,7 +297,7 @@ h1.name em {
   position: relative;
 }
 
-/* static record — reduced-motion or WebGL unavailable */
+/* static record, reduced-motion or WebGL unavailable */
 .vinyl-fallback {
   position: absolute;
   top: 50%;
@@ -543,7 +543,7 @@ section {
   line-height: 1.55;
 }
 
-/* The toolbox — a record-sleeve card; tech kept separate from the expertise above */
+/* The toolbox, a record-sleeve card; tech kept separate from the expertise above */
 .sleeve {
   position: relative;
   margin-top: 56px;
@@ -553,7 +553,7 @@ section {
   background: var(--paper-soft);
   overflow: hidden;
 }
-/* faint vinyl grooves in the corner — the liner-notes nod */
+/* faint vinyl grooves in the corner, the liner-notes nod */
 .sleeve::after {
   content: "";
   position: absolute;
@@ -625,11 +625,6 @@ section {
 .stack-pills span:hover {
   border-color: var(--wine);
   color: var(--wine);
-}
-.stack-pills .is-primary {
-  color: var(--paper);
-  background: var(--wine);
-  border-color: var(--wine);
 }
 
 .ethos {
@@ -716,7 +711,7 @@ section {
   line-height: 1.55;
 }
 
-/* timeline graph — "the road so far" — life steps (Side A, light) */
+/* timeline graph, "the road so far", life steps (Side A, light) */
 .tlg {
   margin-top: 78px;
   border-top: 1px solid var(--line);
@@ -811,11 +806,13 @@ section {
   transform: scale(1.16);
 }
 .tlg-node.on .tlg-dot::before {
+  background: var(--wine);
   box-shadow:
     0 0 0 3px var(--paper),
-    0 0 0 6px rgba(212, 154, 47, 0.45);
+    0 0 0 6px rgba(43, 84, 54, 0.45);
 }
-.tlg-node.now .tlg-dot::before {
+.tlg-node.now:hover .tlg-dot::before,
+.tlg-node.now.on .tlg-dot::before {
   background: var(--wine);
 }
 .tlg-label {
@@ -960,7 +957,7 @@ section {
   padding: 6px 12px;
 }
 
-/* card footer — studying + soundtrack for the era */
+/* card footer, studying + soundtrack for the era */
 .tlg-foot {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1002,6 +999,15 @@ section {
   font-size: 0.82rem;
   color: var(--ink-soft);
   line-height: 1.35;
+}
+.tlg-study .d a,
+.cv-edu a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tlg-study .d a:hover,
+.cv-edu a:hover {
+  color: var(--wine);
 }
 .tlg-study .y {
   font-family: "Space Mono", monospace;
@@ -1073,7 +1079,7 @@ section {
   position: relative;
 }
 
-/* soda bubbles — rising up the full height of the dark section */
+/* soda bubbles, rising up the full height of the dark section */
 .soda {
   position: absolute;
   inset: 0;
@@ -1229,7 +1235,7 @@ section {
   color: var(--amber);
 }
 
-/* passions — liquid-glass bubbles (web translation of iOS Liquid Glass:
+/* passions, liquid-glass bubbles (web translation of iOS Liquid Glass:
    translucent material, backdrop blur of what's behind, a light-catching edge,
    a glossy sheen, and interactive lift/press). */
 .bubbles {
@@ -1499,7 +1505,7 @@ section {
   }
 }
 
-/* intro — minimal title card (calm bone backdrop, green only in the zoom-out) */
+/* intro, minimal title card (calm bone backdrop, green only in the zoom-out) */
 .intro {
   position: fixed;
   inset: 0;
@@ -1691,7 +1697,7 @@ section {
   background: var(--on-dark);
 }
 
-/* live listening (stats.fm) — status + last few tracks */
+/* live listening (stats.fm), status + last few tracks */
 .np-live {
   margin-top: 4px;
 }
@@ -1840,7 +1846,7 @@ section {
 }
 
 /* ───────────────────────── disco mode (easter egg) ─────────────────────────
-   Konami code (▲▲▼▼◄►◄► b a) or a tap on the hero's "33⅓ rpm". Purely visual —
+   Konami code (▲▲▼▼◄►◄► b a) or a tap on the hero's "33⅓ rpm". Purely visual -
    no audio, no lyrics. Reduced-motion gets a calm, non-strobing version. */
 .rpm-secret {
   cursor: pointer;
@@ -2116,7 +2122,7 @@ section {
 }
 
 /* ───────────────────────── print-only résumé (CVSheet.jsx) ─────────────────────────
-   Hidden on screen. In print, hide the live site and reflow the CV onto A4 —
+   Hidden on screen. In print, hide the live site and reflow the CV onto A4 -
    same data as the page, so the downloadable résumé never drifts out of sync. */
 .cv-sheet {
   display: none;
@@ -2131,7 +2137,7 @@ section {
     color: #111;
     font-family: "Hanken Grotesk", system-ui, sans-serif;
   }
-  /* neutralize the live layout so the CV starts at the very top — no inherited
+  /* neutralize the live layout so the CV starts at the very top, no inherited
      min-heights, padding or margins leaving a big gap on the first page */
   html,
   body,

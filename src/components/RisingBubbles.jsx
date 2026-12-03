@@ -1,11 +1,11 @@
-// Decorative soda-glass bubbles rising up the dark Side B background — like a
+// Decorative soda-glass bubbles rising up the dark Side B background, like a
 // glass of coke. Pure CSS animation (no JS loop): each bubble varies in lane,
 // size, speed and start delay so the stream feels organic. The field is built
 // once from a seeded sequence so it never reshuffles between renders, and the
 // whole layer is hidden under prefers-reduced-motion (see styles.css).
 const BUBBLE_COUNT = 22
 
-// Deterministic pseudo-random in [0, 1) from an integer seed — stable across
+// Deterministic pseudo-random in [0, 1) from an integer seed, stable across
 // renders without Math.random.
 const seeded = (n) => {
   const x = Math.sin(n * 12.9898) * 43758.5453

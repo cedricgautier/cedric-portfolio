@@ -33,7 +33,7 @@ const NowPlaying = () => {
       }
     }
 
-    // Only poll while the tab is visible — a backgrounded tab must not keep
+    // Only poll while the tab is visible, a backgrounded tab must not keep
     // hitting the API. Resume (and refresh once) when it returns.
     const startPolling = () => {
       if (pollId) return

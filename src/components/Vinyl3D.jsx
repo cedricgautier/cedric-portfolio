@@ -9,7 +9,7 @@ const IDLE_SPIN = 0.14 // gentle drift so the hero record never looks dead
 
 const prefersReducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-// Draws text along a circular arc — top arc reads left-to-right upright, bottom
+// Draws text along a circular arc, top arc reads left-to-right upright, bottom
 // arc reads upright too (letters flipped so they're not upside down).
 const drawArcText = (ctx, text, cx, cy, radius, { align = "top", font, fillStyle, letterSpacing = 0 }) => {
   ctx.save()
@@ -47,7 +47,7 @@ const makeRecordTexture = () => {
   ctx.fillStyle = "#0a0a0c"
   ctx.fillRect(0, 0, size, size)
 
-  // Grooves — tightly spaced concentric rings that catch the light.
+  // Grooves, tightly spaced concentric rings that catch the light.
   for (let radius = size * 0.19; radius < size * 0.49; radius += 4) {
     ctx.beginPath()
     ctx.arc(center, center, radius, 0, Math.PI * 2)
@@ -88,7 +88,7 @@ const makeRecordTexture = () => {
   ctx.arc(center, center, labelR * 0.9, 0, Math.PI * 2)
   ctx.stroke()
 
-  // Curved keyword rings — minimalist, like a pressed record label.
+  // Curved keyword rings, minimalist, like a pressed record label.
   const ringR = labelR * 0.82
   drawArcText(ctx, "SECURITY · CURATOR · BUILDER", center, center, ringR, {
     align: "top",
@@ -103,7 +103,7 @@ const makeRecordTexture = () => {
     letterSpacing: 6,
   })
 
-  // Centre — small and quiet, with the spindle hole left clear in the middle.
+  // Centre, small and quiet, with the spindle hole left clear in the middle.
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
   ctx.fillStyle = "#e0a836"

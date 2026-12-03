@@ -2,7 +2,7 @@ import { useRef, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 
 // agar.io-style cursor repulsion: pills within REPEL_RADIUS of the cursor drift
-// away — strongest at the centre, easing to zero at the edge — then spring back.
+// away, strongest at the centre, easing to zero at the edge, then spring back.
 const REPEL_RADIUS = 120
 const REPEL_STRENGTH = 30
 const ZERO = { x: 0, y: 0 }
@@ -10,7 +10,7 @@ const ZERO = { x: 0, y: 0 }
 const SPRING = { type: "spring", stiffness: 200, damping: 13, mass: 0.5 }
 
 // Base centre measured from layout (offsetLeft/Top), so it ignores the live
-// transform — reading the rendered rect would feed the offset back into itself.
+// transform, reading the rendered rect would feed the offset back into itself.
 const repelOffset = (el, container, cursorX, cursorY) => {
   const baseX = container.left + el.offsetLeft + el.offsetWidth / 2
   const baseY = container.top + el.offsetTop + el.offsetHeight / 2
@@ -48,13 +48,12 @@ const ToolboxPills = ({ items }) => {
 
   return (
     <div className="stack-pills" ref={containerRef} {...interaction}>
-      {items.map(([name, primary], i) => (
+      {items.map((name, i) => (
         <motion.span
           key={name}
           ref={(el) => {
             pillRefs.current[i] = el
           }}
-          className={primary ? "is-primary" : ""}
           animate={offsets[i]}
           transition={SPRING}
         >

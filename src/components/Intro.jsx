@@ -3,7 +3,7 @@ import { BflyMark } from "./Scatter.jsx"
 
 const TITLE = ["Cédric", "Gautier"]
 
-// Faint topographic lines — the same mountain grounding the page uses.
+// Faint topographic lines, the same mountain grounding the page uses.
 const INTRO_CONTOURS = [
   "M0,140 C220,90 430,200 640,145 S1010,80 1200,145",
   "M0,300 C240,245 440,355 660,300 S1030,240 1200,305",
@@ -61,11 +61,11 @@ export default function Intro({ entering, onSkip }) {
         </h1>
 
         <motion.p className="intro-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15, duration: 0.7 }}>
-          a life, scored · things that last
+          building things that last · still learning
         </motion.p>
       </motion.div>
 
-      {/* Green burst — blooms from the centre of the screen and fills the page. */}
+      {/* Green burst, blooms from the centre of the screen and fills the page. */}
       <motion.div
         className="intro-flash"
         aria-hidden="true"

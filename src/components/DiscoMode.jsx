@@ -9,7 +9,7 @@ const PARTY_MS = 5200
 // the terminal's `disco` command…), so the trigger isn't tied to a keyboard.
 export const DISCO_EVENT = "cg:disco"
 
-// A purely-visual disco overlay — no audio (browser autoplay + copyright rules),
+// A purely-visual disco overlay, no audio (browser autoplay + copyright rules),
 // and no ABBA lyrics, just the lights. Reduced-motion gets a calm, non-strobing
 // version via CSS. Opt-in only: it never fires without a deliberate gesture.
 const DiscoMode = () => {

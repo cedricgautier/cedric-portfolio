@@ -1,6 +1,6 @@
 import { Component } from "react"
 
-// The 3D record is decorative — a WebGL failure (lost context, no GPU) must never
+// The 3D record is decorative, a WebGL failure (lost context, no GPU) must never
 // take down the hero. This boundary swaps in a static fallback when that happens.
 class CanvasErrorBoundary extends Component {
   state = { hasError: false }

@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from "framer-motion"
 
 const prefersReducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-// A faint contour wave behind the rail — same topographic motif as the rest of
+// A faint contour wave behind the rail, same topographic motif as the rest of
 // the site, purely decorative.
 const RAIL_WAVE = "M0,28 C150,8 300,48 450,28 S750,8 900,28 S1150,48 1200,28"
 
-// The road so far — the big steps, told as a timeline you can walk through.
+// The road so far, the big steps, told as a timeline you can walk through.
 // Each point is a chapter; picking one tells the story of that move and what
 // got built along the way. Newest sits on the right.
 const Timeline = ({ milestones, initialId, live = {} }) => {
@@ -44,7 +44,7 @@ const Timeline = ({ milestones, initialId, live = {} }) => {
           <path d={RAIL_WAVE} />
         </svg>
 
-        <div className="tlg-rail" role="group" aria-label="Career timeline — pick a step">
+        <div className="tlg-rail" role="group" aria-label="Career timeline: pick a step">
           <span className="tlg-line" aria-hidden="true" />
           {milestones.map((milestone, index) => {
             const isSelected = milestone.id === selectedId
@@ -55,7 +55,7 @@ const Timeline = ({ milestones, initialId, live = {} }) => {
                 type="button"
                 className={`tlg-node${isSelected ? " on" : ""}${isNow ? " now" : ""}`}
                 aria-pressed={isSelected}
-                aria-label={`Step ${milestone.step} — ${milestone.year}, ${milestone.org} · ${milestone.role}: ${milestone.title}`}
+                aria-label={`Step ${milestone.step}, ${milestone.year}, ${milestone.org} · ${milestone.role}: ${milestone.title}`}
                 onClick={() => setSelectedId(milestone.id)}
               >
                 <span className="tlg-dot" aria-hidden="true" />
@@ -126,7 +126,15 @@ const Timeline = ({ milestones, initialId, live = {} }) => {
                     {selected.education.map((entry) => (
                       <li key={entry.school + entry.years}>
                         <span className="s">{entry.school}</span>
-                        <span className="d">{entry.degree}</span>
+                        <span className="d">
+                          {entry.link ? (
+                            <a href={entry.link} target="_blank" rel="noopener noreferrer">
+                              {entry.degree}
+                            </a>
+                          ) : (
+                            entry.degree
+                          )}
+                        </span>
                         <span className="y">{entry.years}</span>
                       </li>
                     ))}

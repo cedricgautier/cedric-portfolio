@@ -1,4 +1,4 @@
-// stats.fm client — called straight from the browser (the API sends
+// stats.fm client, called straight from the browser (the API sends
 // `Access-Control-Allow-Origin: *`), so the site needs no backend, no secrets,
 // and there's no endpoint of ours to rate-limit or pay for. stats.fm reads
 // Cédric's Spotify and exposes it publicly per his profile privacy settings.
@@ -44,7 +44,7 @@ const RECENT_LIMIT = 3
 
 // Cédric's listening state: whether something is playing right now, plus his
 // last few tracks. When live, the current track leads the list (de-duped); when
-// idle, it's just the recent history — so the widget always shows real data.
+// idle, it's just the recent history, so the widget always shows real data.
 export const fetchListening = async () => {
   const current = toTrack((await getUserJson("/streams/current")).item)
   const recent = await getUserJson(`/streams/recent?limit=${RECENT_LIMIT}`)
