@@ -392,7 +392,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 70, damping: 14, delay: 0.15 }}
             >
-              <p className="eyebrow">Platform Security Engineer · Builder · Curator</p>
+              <p className="eyebrow">Security Engineer · Builder · Curator</p>
               <h1 className="name">
                 Cédric
                 <br />

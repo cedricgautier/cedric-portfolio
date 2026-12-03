@@ -42,7 +42,7 @@ export default function Intro({ entering, onSkip }) {
         transition={{ duration: entering ? 0.5 : 0.4, ease: "easeOut" }}
       >
         <motion.p className="intro-eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-          Platform Security Engineer · Curator · Builder
+          Security Engineer · Curator · Builder
         </motion.p>
 
         <h1 className="intro-name">

@@ -28,7 +28,7 @@ const COMMANDS = {
   }),
   whoami: () => ({
     lines: [
-      "cédric gautier, platform security engineer · builder",
+      "cédric gautier, security engineer · builder",
       "yellow team: the builder’s side of the wheel.",
       "paris · french & filipino · finishes what he starts.",
     ],

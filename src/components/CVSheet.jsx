@@ -29,7 +29,7 @@ const CVSheet = ({ credits, milestones, stack }) => {
     <section className="cv-sheet" aria-hidden="true">
       <header className="cv-head">
         <h1>Cédric Gautier</h1>
-        <p className="cv-role">Platform Security Engineer</p>
+        <p className="cv-role">Security Engineer</p>
         <p className="cv-contact">Paris, France · cedricgautier07@gmail.com · linkedin.com/in/cedricgautier · github.com/cedricgautier</p>
       </header>
 
